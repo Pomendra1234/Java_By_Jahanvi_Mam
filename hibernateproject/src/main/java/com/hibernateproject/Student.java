@@ -11,8 +11,7 @@ import jakarta.persistence.Table;
 @Table (name="students")
 public class Student {
 
-    public Student(int par, String rahul, double par1) {
-    }
+    
     @Id //primary key
     @GeneratedValue(strategy = GenerationType.IDENTITY) 
     private int id;
@@ -26,10 +25,20 @@ public class Student {
 
     @Column (
         name="student_fees",                //column name
-                                 //varchar(100)
+        length=100,                         //varchar(100)
         nullable = false                    //non null
     )
     private Double fees;
+
+    public Student(int id, String name, Double fees) {
+        this.id=id;
+        this.name=name;
+        this.fees=fees;
+    }
+    public Student(){
+
+    }
+
     public int getId() {
         return id;
     }

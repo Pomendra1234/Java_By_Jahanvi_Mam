@@ -29,7 +29,7 @@
         <property name="hibernate.format_sql">true</property>
 
         <property name="hibernate.hbm2ddl.auto">update</property>
-        <mapping class="com.hibernate.entity.students"/>
+        <mapping class="com.hibernateproject.Student"/>
 
     </session-factory>
 

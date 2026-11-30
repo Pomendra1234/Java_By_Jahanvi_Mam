@@ -15,7 +15,10 @@ public class InsertStudent {
         try {
             session=HibernateUtil.getSessionFactory().openSession();  //to connect with database 
             tx=session.beginTransaction();    //group all operation in one unit
-            Student s=new Student(101,"Rahul",25000.0);
+            Student s=new Student();
+            s.setFees(15000d);
+            s.setName("Pomendra");
+
             session.persist(s);  //mapping
             tx.commit();
             System.out.println("Student inserted Successfully");
