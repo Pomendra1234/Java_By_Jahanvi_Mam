@@ -21,10 +21,13 @@ public class ParkingRecords extends ParkingSlots {
     private int parkinglotno;
     private int registrationNo;
 
-    public ParkingRecords(String dateafter, String datebefore, int parkingfloor, int parkinglotno, int registrationNo) {
-        super(parkingfloor,parkinglotno,registrationNo);
+    public ParkingRecords(int parkinglotno, int parkingfloor,  int registrationNo, String datebefore,String dateafter) {
+        super(parkinglotno,parkingfloor,registrationNo);
         this.dateafter = dateafter;
         this.datebefore = datebefore;
+    }
+
+    public ParkingRecords() {
     }
     public String getDatebefore() {
         return datebefore;

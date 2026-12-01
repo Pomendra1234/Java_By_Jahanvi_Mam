@@ -11,6 +11,9 @@ public class Payments extends Vehicles {
         this.fees = fees;
     }
 
+    public Payments() {
+    }
+
     public int getFees() {
         return fees;
     }

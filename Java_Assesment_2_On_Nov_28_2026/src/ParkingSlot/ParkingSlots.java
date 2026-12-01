@@ -5,10 +5,13 @@ public class ParkingSlots extends Vehicles {
     private int parkingfloor;
     private int parkinglotno;
     private int registrationNo;
-    public ParkingSlots(int parkingfloor, int parkinglotno, int registrationNo) {
+    public ParkingSlots(int parkinglotno, int parkingfloor, int registrationNo) {
         super(registrationNo);
         this.parkingfloor = parkingfloor;
         this.parkinglotno = parkinglotno;
+    }
+
+    public ParkingSlots() {
     }
     public int getParkingfloor() {
         return parkingfloor;
