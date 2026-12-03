@@ -2,7 +2,6 @@ package ParkingRecord;
 
 
 import Payment.PaymentException;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -14,7 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-import ParkingSlot.ParkingSlotException;
+
 
 public class ParkingRecordImplementation implements ParkingRecordsDAO {
 
@@ -71,7 +70,7 @@ public class ParkingRecordImplementation implements ParkingRecordsDAO {
     }
 
     @Override
-    public void update(int registrationNo, Connection con,LocalDateTime dateafter) throws Exception {
+    public void updateAfter(int registrationNo, Connection con,LocalDateTime dateafter) throws Exception {
         try(PreparedStatement ps=con.prepareStatement("update ParkingRecord set dateafter=? where registrationNo=?;");Scanner sc=new Scanner(System.in);) {
             System.out.println("Enter the dateafter->");
             ps.setTimestamp(1, Timestamp.valueOf(dateafter));
@@ -94,6 +93,24 @@ public class ParkingRecordImplementation implements ParkingRecordsDAO {
             System.out.println("Enter the registrationNo");
             ps.setInt(1, sc.nextInt());
             
+            if (ps.executeUpdate()!=1) {
+                throw new ParkingRecordException("registrationNo is not present");
+            }else{
+                System.out.println(ps.executeUpdate()+" row's affected");
+            }
+        }catch(ParkingRecordException e){
+            System.out.println(e.getMessage());
+        }
+    }
+
+    @Override
+    public void updateBefore(int registrationNo, Connection con, LocalDateTime datebefore) throws Exception {
+        try(PreparedStatement ps=con.prepareStatement("update ParkingRecord set datebefore=? where registrationNo=?;");Scanner sc=new Scanner(System.in);) {
+            System.out.println("Enter the datebefore->");
+            ps.setTimestamp(1, Timestamp.valueOf(datebefore));
+            System.out.println("Enter the registrationNo");
+            ps.setInt(2, sc.nextInt());
+
             if (ps.executeUpdate()!=1) {
                 throw new ParkingRecordException("registrationNo is not present");
             }else{

@@ -28,14 +28,10 @@ public class VehicleImplementation implements VehicleDAO{
         if (rs.next()) { 
             v.setRegistrationNo(rs.getInt(1));
             v.setVehicleType(rs.getString(2));
-            
-        }else{
-            String s=String.format("%d is not present in a database", registrationNo);
-            throw new VehicleException(s);
+            return;
         }
-
-        }catch(VehicleException e){
-            System.out.println(e.getMessage());
+        v=null;
+        return;
         }
        
     }
