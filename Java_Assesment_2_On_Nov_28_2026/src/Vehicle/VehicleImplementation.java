@@ -12,27 +12,35 @@ public class VehicleImplementation implements VehicleDAO{
 
     @Override
     public void add(Vehicles v, Connection con) throws Exception {
-        try (PreparedStatement ps=con.prepareStatement("insert into vehicle values(?,?);");) {
+        // System.out.println("Entry add method of vehicle");
+        try (PreparedStatement ps=con.prepareStatement("insert into Vehicle values(?,?);");) {
             ps.setInt(1, v.getRegistrationNo());
         ps.setString(2, v.getVehicleType());
-        System.out.println(String.format("%s row's affected", ps.executeUpdate()));
-        
+        ps.execute();
+        if(ps.getUpdateCount()==1){
+            System.out.println(String.format("%s row's affected", ps.getUpdateCount()));
+        }else{
+            throw new VehicleException("Duplicate Entry");
+        }
         }
     }
 
     @Override
-    public void get(int registrationNo, Connection con,Vehicles v) throws Exception {
-         v=new Vehicles();
+    public Vehicles get(int registrationNo, Connection con) throws Exception {
+        Vehicles v=new Vehicles();
+        // System.out.println("vehcles get enter");
         try(Statement ps=con.createStatement();) {
-            ResultSet rs=ps.executeQuery(String.format("select * from vehicle where registrationNo=%d;", registrationNo));
+            ResultSet rs=ps.executeQuery(String.format("select * from vehicle where registration_No=%d;", registrationNo));
         if (rs.next()) { 
             v.setRegistrationNo(rs.getInt(1));
             v.setVehicleType(rs.getString(2));
-            return;
+            return v;
         }
-        v=null;
-        return;
+        
         }
+         v=null;
+        return v;
+       
        
     }
 
@@ -51,7 +59,7 @@ public class VehicleImplementation implements VehicleDAO{
 
     @Override
     public void update(int registrationNo, Connection con) throws Exception {
-        try(PreparedStatement ps=con.prepareStatement("update vehicle set vehicleType=? where registrationNo=?;");Scanner sc=new Scanner(System.in);) {
+        try(PreparedStatement ps=con.prepareStatement("update vehicle set vehicleType=? where registration_No=?;");Scanner sc=new Scanner(System.in);) {
             System.out.println("Enter the vehicle type->");
             ps.setString(1, sc.next());
             System.out.println("Enter the registrationNo");
@@ -66,7 +74,7 @@ public class VehicleImplementation implements VehicleDAO{
 
     @Override
     public void delete(int registrationNo, Connection con) throws Exception {
-        try(PreparedStatement ps=con.prepareStatement("delete from vehicle where registrationNo=?;");Scanner sc=new Scanner(System.in);) {
+        try(PreparedStatement ps=con.prepareStatement("delete from vehicle where registration_No=?;");Scanner sc=new Scanner(System.in);) {
             System.out.println("Enter the registrationNo");
             ps.setInt(1, sc.nextInt());
             

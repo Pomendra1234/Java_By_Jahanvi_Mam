@@ -14,7 +14,10 @@ public class ReadStudent {
         try {
             session = HibernateUtil.getSessionFactory().openSession();
             ts = session.beginTransaction();
-            Student s = session.find(Student.class, 2);
+            Student s = session.find(Student.class, 4);
+            System.out.println("old fees "+s.getName());
+            s.setName("Radhika Devi");
+            System.out.println("New Name : "+s.getName());
             if(s!=null){
                 System.out.println(s);
             }

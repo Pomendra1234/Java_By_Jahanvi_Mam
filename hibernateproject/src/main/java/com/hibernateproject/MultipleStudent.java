@@ -18,7 +18,7 @@ public class MultipleStudent {
             ts = session.beginTransaction();
 
             // createQuery method of session.
-            // List<Student> s = session.createQuery("FROM Student",Student.class).getResultList();  //Student is a entity not Table.
+            List<Student> s = session.createQuery("FROM Student",Student.class).getResultList();  //Student is a entity not Table.
 
 
             // findMultiple method to retrieve those records on basis of primary key id.
@@ -26,7 +26,7 @@ public class MultipleStudent {
             // List<Student> s=session.findMultiple(Student.class,list);//session.findMultiple() केवल प्राइमरी की (Primary Key) के आधार पर ही डेटा खोजता है,
             
             // where 
-            List<Student> s= session.createQuery("from Student s where s.fees>:amount",Student.class).setParameter("amount", 2500000).getResultList();
+            // List<Student> s= session.createQuery("from Student s where s.fees>:amount",Student.class).setParameter("amount", 2500000).getResultList();
 
 
             if (s.isEmpty()) {

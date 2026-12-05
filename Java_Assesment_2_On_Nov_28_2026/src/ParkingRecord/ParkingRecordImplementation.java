@@ -1,7 +1,6 @@
 package ParkingRecord;
 
 
-import Payment.PaymentException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -13,12 +12,15 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
+import Payment.PaymentException;
+
 
 
 public class ParkingRecordImplementation implements ParkingRecordsDAO {
 
     @Override
     public void add(ParkingRecords v, Connection con) throws Exception {
+        // System.out.println("parking record implementation");
         try (PreparedStatement ps=con.prepareStatement("insert into ParkingRecord(parkinglotno,parkingfloor,registrationNo,datebefore) values(?,?,?,?);");) {
             
         ps.setInt(1, v.getParkinglotno());
@@ -70,12 +72,12 @@ public class ParkingRecordImplementation implements ParkingRecordsDAO {
     }
 
     @Override
-    public void updateAfter(int registrationNo, Connection con,LocalDateTime dateafter) throws Exception {
-        try(PreparedStatement ps=con.prepareStatement("update ParkingRecord set dateafter=? where registrationNo=?;");Scanner sc=new Scanner(System.in);) {
+    public void updateAfter(int registrationNo, Connection con,LocalDateTime dateafter,Scanner sc) throws Exception {
+        try(PreparedStatement ps=con.prepareStatement("update ParkingRecord set dateafter=? where registrationNo=?;");) {
             System.out.println("Enter the dateafter->");
             ps.setTimestamp(1, Timestamp.valueOf(dateafter));
             System.out.println("Enter the registrationNo");
-            ps.setInt(2, sc.nextInt());
+            ps.setInt(2, registrationNo);
 
             if (ps.executeUpdate()!=1) {
                 throw new ParkingRecordException("registrationNo is not present");
@@ -84,7 +86,9 @@ public class ParkingRecordImplementation implements ParkingRecordsDAO {
             }
         }catch(ParkingRecordException e){
             System.out.println(e.getMessage());
+            throw new Exception("registrationNo is not present");
         }
+        System.out.println("ParkingRecordImplementation updateAfter method used.");
     }
 
     @Override
@@ -116,8 +120,6 @@ public class ParkingRecordImplementation implements ParkingRecordsDAO {
             }else{
                 System.out.println(ps.executeUpdate()+" row's affected");
             }
-        }catch(ParkingRecordException e){
-            System.out.println(e.getMessage());
         }
     }
     

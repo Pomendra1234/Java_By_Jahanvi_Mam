@@ -5,4 +5,5 @@ public interface Floor {
     void setSlots(int slots);
     int getSlots();
     int getFloorno();
+    int getSize();
 }

@@ -3,18 +3,16 @@ package ParkingSlot;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
-
-import Payment.PaymentException;
-import Payment.Payments;
-import java.sql.Statement;
 
 public class ParkingSlotsImplementation implements ParkingSlotsDAO{
 
     @Override
     public void add(ParkingSlots v, Connection con) throws Exception {
+        // System.out.println("Paeking slots enter");
         try (PreparedStatement ps=con.prepareStatement("insert into ParkingSlot values(?,?,?);");) {
             ps.setInt(1, v.getParkingfloor());
         ps.setInt(2, v.getParkinglotno());
@@ -36,10 +34,10 @@ public class ParkingSlotsImplementation implements ParkingSlotsDAO{
             
         }else{
             String s=String.format("%d is not present in a database", registrationNo);
-            throw new PaymentException(s);
+            throw new ParkingSlotException(s);
         }
 
-        }catch(PaymentException e){
+        }catch(ParkingSlotException e){
             System.out.println(e.getMessage());
         }
     }

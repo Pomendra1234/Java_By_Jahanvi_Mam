@@ -1,13 +1,25 @@
 package Floors;
+
+import java.util.ArrayList;
+
 public class Floor1 implements Floor{
     static int floorno=1;
-    static int slots=20;
+    static ArrayList<Integer> slots=new ArrayList<>();
 
+    static{
+       for(int i=1;i<=20;i++){
+        slots.add(i);
+       }
+        
+    }
+    @Override
+    public void setSlots(int slotss) {
+        slots.add(0,slotss);
+    }
     @Override
     public String name() {
         return Thread.currentThread().getName();
     }
-
 
     @Override
     public int getFloorno() {
@@ -15,12 +27,11 @@ public class Floor1 implements Floor{
     }
 
     @Override
-    public void setSlots(int slots) {
-        Floor1.slots=slots;
-    }
-
-    @Override
     public int getSlots() {
-        return slots;
+        return slots.remove(slots.size()-1);
+    }
+    @Override
+    public int getSize() {
+      return slots.size();
     }
 }

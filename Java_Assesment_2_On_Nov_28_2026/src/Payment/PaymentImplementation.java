@@ -18,6 +18,7 @@ public class PaymentImplementation implements  PaymentsDAO{
         ps.setInt(2, v.getFees());
         System.out.println(String.format("%s row's affected", ps.executeUpdate()));
         }
+        System.out.println("PaymentImplementation add method runs.");
     }
 
     @Override

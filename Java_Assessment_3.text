@@ -1,0 +1,121 @@
+4. Hibernate – Advanced Interview Questions
+
+A. Hibernate Fundamentals
+
+QUESTION(4.A.1)
+Hibernate is Java ORM Based Framework that is used to solve the problem of making multiple tables in a database instead of using
+JDBC.As we know ,Hibernate internally uses JDBC .And also provides us database independence means minimal interaction with the
+ database.
+ (i)Database independence.
+ (ii)Caching Support.
+ (iii)Lazy Loading.
+
+ QUESTION(4.A.2)
+ ORM is Object Relational Mapping means Making a java class object that is used for mapping with the database table.That is used
+ to make a connection so that hibernate developer add data in a database without interaction with the database.
+
+QUESTION(4.A.3)
+                Hibernate               JDBC
+        1.Hibernate is Java         JDBC is Java Database
+        ORM based framework.        Connectivity.
+
+        2.Internally Hibernate      JDBC is used perform CRUD
+        uses JDBC.                  operation in a database.
+
+        3.Minimal interaction       Maximum interation with the
+        with the database(Like      database.
+        making a database we need to
+        go to database).
+
+        4.Hibernate support         JDBC doesn't support 
+        Caching.                    caching.
+
+        5.Hibernate support         JDBC doesn't support 
+        Lazy Loading.               Lazy Loading.
+
+QUESTION(4.A.6)
+SessionFactory is a class that is used to build sessions.And It is used to configure hibernate.cfg.xml.It is very 
+expensive to create.
+
+Session is a class that is used to perform CRUD operations like Create,Read,Update and Delete. Here we use functions like find() 
+that is used for read operation,merge() that is used for update operation,persist() is used for insert operations,createQuery()
+is used for performing select operations,createMutationQuery() is used to perform INSERT,UPDATE  DELETE operations.Session is
+generally used to interact with the database.
+
+Transaction is a class that is used to group all SQL queries in a single logical unit.so that we can commit or rollback in one
+way.
+
+QUESTION(4.A.7)
+Configuration is a file which name like hibernate.cfg.xml that contains the JDBC Driver,URL that is used to connect with database
+,username & password of database to access,mapping information.Here Configuration is used to make a mapping between java Entity
+object and database table.
+
+
+QUESTION(4.A.9)
+hibernate.cfg.xml is a file that contains information of JDBC Driver ,URL of Database,username and password to access the
+database.It connects the MYSQL or JDBC with the hibernate.
+
+QUESTION(4.A.12)
+SessionFactory is thread safe .Session is not Thread safe.Means SessionFactory all methods are synchronized.Session all methods
+are not synchronized.
+
+
+QUESTION(4.B.1)
+Transient states is the state in which object creates in a java memory and managed by java.In this state ,Hibernate doesn't 
+managed the object.
+
+Persistent states is the state in which Hibernate managed the Java object .
+
+Detached states is the state in which hibernate delete the object from its memory but it is available in a java memory.
+
+QUESTION(4.B.2)
+By calling sesion.persist() method .
+
+QUESTION(4.B.8)
+When session is closed ,You can't perform CRUD operations in a database.
+
+QUESTION(4.B.9)
+Dirty Checking is feature of Hibernate in which it tracks the Java class object so whatever changes perform in a java class
+object it reflects in a database.Like if you update fees of the Java class object after retriving it from find() method ,then
+Hibernate tracks the changes in a object and reflects in a database.That's How dirty checking works. 
+
+
+Practical state and dirty-checking challenge: 
+Session session = factory.openSession(); 
+Transaction tx = session.beginTransaction(); 
+Employee emp = session.get(Employee.class, 1);
+emp.setSalary(80000);
+tx.commit();
+session.close();
+Ask: Will an UPDATE execute? Why? Was update() explicitly required?
+
+Yes Update execute .Because the answer is dirty checking feature of hibernate and I explain it above please check it.There 
+is no Update() method explicitly required . 
+
+QUESTION(4.C.1)
+Entity mapping is used to make a class eligible to mapped with the Database Table.It also mapped the java class object with
+the database table.
+
+
+QUESTION(4.C.3)
+@Entity is used to make java class eligble to mapped with the database table .
+@Table is used to name the database table.If we don't give this it will take the java class name as table name.
+@GeneratedValue is used to automatically create the int value.
+@Column is used to make column in a table and also we can set the size of the table and also set the nullable property.
+
+
+QUESTION(4.C.6)
+One To One is a Relational Mapping that tells one record of a table A is related to only one record of table B.
+One To Many is a Relational Mapping that tells one record of a table A is related to more than one record of table B.
+Many To One is a Relational Mapping that tells more than one record of a table A is related to only one record of table B.
+Many To Many is a Relational Mapping that tells more than one record of a table A is related to more than one record of table B.
+
+One to One(Person has Aadhar Card)
+One To Many(Person has Car)
+Many To One(Citizen belongs country)
+Many to Many(Customer Borrow Product)
+
+
+QUESTION(4.C.15)
+@JoinColumn is basically used to make a column as foreign/primary key.
+@JoinTable is used to make inner join operations.To join both the tables. 
