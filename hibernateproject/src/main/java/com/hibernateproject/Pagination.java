@@ -16,7 +16,7 @@ public class Pagination {
             session=HibernateUtil.getSessionFactory().openSession();
             transaction=session.beginTransaction();
 
-            List<Student> list=session.createQuery("from Student",Student.class).setFirstResult(2).setMaxResults(3).getResultList();
+            List<Student> list=session.createQuery("from Student",Student.class).setFirstResult(1).setMaxResults(3).getResultList();
             for(Student s :list){
                 System.out.println(s);
             }

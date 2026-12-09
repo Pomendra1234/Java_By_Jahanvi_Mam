@@ -15,15 +15,15 @@ public class ReadStudent {
             session = HibernateUtil.getSessionFactory().openSession();
             ts = session.beginTransaction();
             Student s = session.find(Student.class, 4);
+            // Dirty checking;
             System.out.println("old fees "+s.getName());
-            s.setName("Radhika Devi");
+            s.setName("Santi Devi");
             System.out.println("New Name : "+s.getName());
             if(s!=null){
                 System.out.println(s);
             }
             ts.commit();
             System.out.println("Student Read Successfully.");
-
         } catch (Exception e) {
             if (ts != null) {
                 ts.rollback();

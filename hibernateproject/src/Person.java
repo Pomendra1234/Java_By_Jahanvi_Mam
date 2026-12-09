@@ -1,8 +1,12 @@
+import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import com.hibernateproject.Passport;
 
-public class Person {
+@Entity 
+  public class Person {
     @Id 
     @GeneratedValue (strategy=GenerationType.IDENTITY)
     private int id;

@@ -8,11 +8,16 @@ public class Passport {
     @Id 
     @GeneratedValue (strategy=GenerationType.IDENTITY)
     private int id;
-    private String name;
+    private String passportNumber;
+
+    
 
     public Passport( String name) {
         
-        this.name = name;
+        this.passportNumber = name;
+    }
+
+    public Passport() {
     }
 
     public int getId() {
@@ -23,12 +28,14 @@ public class Passport {
         this.id = id;
     }
 
-    public String getName() {
-        return name;
+    public String getPassportNumber() {
+        return passportNumber;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setPassportNumber(String passportNumber) {
+        this.passportNumber = passportNumber;
     }
+
+    
 
 }
