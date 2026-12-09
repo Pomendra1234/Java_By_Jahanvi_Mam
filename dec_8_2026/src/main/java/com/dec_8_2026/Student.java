@@ -2,9 +2,12 @@ package com.dec_8_2026;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -29,9 +32,12 @@ public class Student {
     )
     private double fees;
 
+    @ManyToOne
+    @JoinColumn(name="department_id",fetch=FetchType.EAGER)
+    private Department department;
     public Student() {
+        
     }
-
     public Student(String email, double fees, String name) {
         this.email = email;
         this.fees = fees;
