@@ -1,5 +1,6 @@
 package com.dec_8_2026;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -11,38 +12,36 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
-@Table (name="student")
+@Table(name = "student")
 public class Student {
-    @Id 
-    @GeneratedValue (strategy=GenerationType.IDENTITY)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-    @Column(
-        name="Name",
-        length=50,
-        nullable=false
-    )
+    @Column(name = "Name", length = 50, nullable = false)
     private String name;
-    @Column (
-        name="email",
-        unique=true
-    )
+    @Column(name = "email", unique = true)
     private String email;
-    @Column(
-        name="fees"
-    )
+    @Column(name = "fees")
     private double fees;
 
-    @ManyToOne
-    @JoinColumn(name="department_id",fetch=FetchType.EAGER)
+    @ManyToOne(fetch = FetchType.EAGER,cascade=CascadeType.PERSIST)
+    @JoinColumn(name = "department_id")
     private Department department;
+
+    @ManyToOne(cascade=CascadeType.PERSIST,fetch=FetchType.EAGER)
+    @JoinColumn(name="college_id")
+    private College college;
+
     public Student() {
-        
+
     }
+
     public Student(String email, double fees, String name) {
         this.email = email;
         this.fees = fees;
         this.name = name;
     }
+
     public String getName() {
         return name;
     }
@@ -67,17 +66,26 @@ public class Student {
         this.fees = fees;
     }
 
+    public Department getDepartment() {
+        return department;
+    }
+
+    public void setDepartment(Department department) {
+        this.department = department;
+    }
+
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("Student{");
-        sb.append("id=").append(id);
-        sb.append(", name=").append(name);
-        sb.append(", email=").append(email);
-        sb.append(", fees=").append(fees);
-        sb.append('}');
-        return sb.toString();
+        return "Student [id=" + id + ", name=" + name + ", email=" + email + ", fees=" + fees + ", department="
+                + department + ", college=" + college + "]";
     }
-    
+
+    public College getCollege() {
+        return college;
+    }
+
+    public void setCollege(College college) {
+        this.college = college;
+    }
 
 }

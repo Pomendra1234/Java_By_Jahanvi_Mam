@@ -30,6 +30,7 @@
 
         <property name="hibernate.hbm2ddl.auto">update</property>
         <mapping class="com.dec_8_2026.Student"/>
+        <mapping class="com.dec_8_2026.Department"/>
 
     </session-factory>
 
