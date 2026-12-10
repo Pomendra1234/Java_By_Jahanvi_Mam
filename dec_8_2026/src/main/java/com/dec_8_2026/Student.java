@@ -1,5 +1,9 @@
 package com.dec_8_2026;
 
+
+import java.util.HashSet;
+import java.util.Set;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -8,6 +12,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
@@ -32,6 +38,15 @@ public class Student {
     @JoinColumn(name="college_id")
     private College college;
 
+    // Owning side of Student <-> Book many-to-many (join table: student_book)
+    @ManyToMany(cascade = { CascadeType.PERSIST, CascadeType.MERGE }, fetch = FetchType.LAZY)
+    @JoinTable(
+        name = "student_book",
+        joinColumns = @JoinColumn(name = "student_id"),
+        inverseJoinColumns = @JoinColumn(name = "book_id")
+    )
+    private Set<Book> books = new HashSet<>();
+
     public Student() {
 
     }
@@ -40,6 +55,10 @@ public class Student {
         this.email = email;
         this.fees = fees;
         this.name = name;
+    }
+
+    public int getId() {
+        return id;
     }
 
     public String getName() {
@@ -72,6 +91,21 @@ public class Student {
 
     public void setDepartment(Department department) {
         this.department = department;
+    }
+
+    public Set<Book> getBooks() {
+        return books;
+    }
+
+    // keeps both sides of the many-to-many in sync
+    public void addBook(Book book) {
+        this.books.add(book);
+        book.getStudents().add(this);
+    }
+
+    public void removeBook(Book book) {
+        this.books.remove(book);
+        book.getStudents().remove(this);
     }
 
     @Override
