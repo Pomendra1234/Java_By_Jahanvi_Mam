@@ -1,0 +1,7 @@
+
+Student Data
+Student{id=1, name=Pomendra, course=Computer Science, age=21}Student{id=2, name=Rahul Sahu, course=Computer Science, age=22}Student{id=3, name=Shakti dubey, course=Cyber Security, age=22}
+Teacher Data
+Teacher{id=1, name=Divya Yadav, subject=Science, experience=1 yrs}Teacher{id=2, name=Rahul Prajapati, subject=Political Science, experience=2 yrs}Teacher{id=3, name=Maheswari Sahu, subject=Civics, experience=2 yrs}
+Employee Data
+Employee{id=1, name=Vidhi Mandavi, department=Forest, salary=50000.0}Employee{id=2, name=Sanjay Lila Bhansali, department=Film Making, salary=25000.0}Employee{id=3, name=Dharmendra Rana, department=Secretary, salary=40000.0}
