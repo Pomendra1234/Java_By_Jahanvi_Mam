@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE hibernate-configuration PUBLIC
+ "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+ "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+
+    <session-factory>
+
+        <property name="hibernate.connection.driver_class">
+            com.mysql.cj.jdbc.Driver
+        </property>
+
+        <property name="hibernate.connection.url">
+            jdbc:mysql://localhost:3306/dec_11_2026
+        </property>
+
+        <property name="hibernate.connection.username">
+            root
+        </property>
+
+        <property name="hibernate.connection.password">
+            1234
+        </property>
+
+        <property name="hibernate.show_sql">true</property>
+
+        <property name="hibernate.format_sql">true</property>
+
+        <property name="hibernate.hbm2ddl.auto">update</property>
+        <!-- <mapping class="com.dec_11_2026.Single_Table.Student"/>
+        <mapping class="com.dec_11_2026.Single_Table.Person"/>
+     <mapping class="com.dec_11_2026.Single_Table.Teacher"/> -->
+
+     <!-- <mapping class="com.dec_11_2026.Joined.Student"/>
+        <mapping class="com.dec_11_2026.Joined.Person"/>
+     <mapping class="com.dec_11_2026.Joined.Teacher"/> -->
+
+     <mapping class="com.dec_11_2026.Table_For_Each.Student"/>
+        <mapping class="com.dec_11_2026.Table_For_Each.Person"/>
+     <mapping class="com.dec_11_2026.Table_For_Each.Teacher"/>
+    </session-factory>
+
+</hibernate-configuration>
