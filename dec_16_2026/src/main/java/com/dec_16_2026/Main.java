@@ -2,6 +2,7 @@ package com.dec_16_2026;
 
 import java.io.File;
 import java.io.FileWriter;
+import java.nio.file.Path;
 import java.util.List;
 
 import org.hibernate.Session;
@@ -11,13 +12,17 @@ import com.dec_16_2026.util.HibernateUtil;
 
 public class Main {
     public static void main(String[] args) throws InterruptedException {
-        File f=new File("src\\main\\java\\com\\dec_16_2026\\Data.txt");
+
+        // Use Path class
+                File file = new File("example.txt");
+        Path path = file.toPath();
+        System.out.println("Converted Path: " + path);
         try{
-        if (f.createNewFile()) {
-            System.out.println("File is created.");
-        }else{
-            System.out.println("File is already created");
-        }
+        // if (f.createNewFile()) {
+        //     System.out.println("File is created.");
+        // }else{
+        //     System.out.println("File is already created");
+        // }
         Thread t1=new Thread(()->{
             String name="Student";
             generateFile(name,f);
@@ -40,11 +45,13 @@ public class Main {
         t2.join();
         t3.join();
         
-        HibernateUtil.shutdown();
+        
         System.out.println("File Data Saved");
 
     }catch(Exception e){
         System.out.println("Message :"+e.getMessage());
+    }finally{
+        HibernateUtil.shutdown();
     }
     }
 
